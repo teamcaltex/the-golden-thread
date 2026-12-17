@@ -1,0 +1,767 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  --paper: #fcf9f2;
+  --ink: #342318;
+  --gold: #99692e;
+  --rule: 1px solid #42291129;
+  --serif: "Cormorant Garamond", serif;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    400 15px/1.5 "DM Sans",
+    sans-serif;
+}
+a,
+button {
+  cursor: pointer;
+  color: inherit;
+  text-decoration: none;
+}
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+svg {
+  vertical-align: middle;
+  stroke-width: 1.5;
+}
+header,
+footer,
+nav,
+.tools,
+.brand,
+.row,
+.btn,
+.controls,
+.pages,
+.arrows,
+.eyebrow,
+.title,
+.line,
+.drop button,
+.edits h3 {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+header,
+footer,
+.row,
+.controls,
+.edits h3 {
+  justify-content: space-between;
+}
+header,
+footer {
+  padding: 0 5%;
+  height: 88px;
+  position: relative;
+  z-index: 2;
+  border-bottom: var(--rule);
+}
+.brand {
+  gap: 10px;
+  font: 600 27px/1 var(--serif);
+  letter-spacing: -1px;
+  white-space: nowrap;
+  text-align: center;
+}
+.brand img {
+  width: 49px;
+}
+small,
+.eyebrow,
+.btn {
+  font: 500 12px "DM Sans";
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+}
+.brand small {
+  display: block;
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 3.6px;
+  margin-top: 6px;
+}
+nav {
+  gap: clamp(20px, 2.6vw, 54px);
+  font-size: 15px;
+}
+.drop {
+  position: relative;
+}
+.drop button {
+  gap: 6px;
+}
+.drop div {
+  position: absolute;
+  top: 36px;
+  left: -18px;
+  background: var(--paper);
+  width: 188px;
+  padding: 12px 20px;
+  box-shadow: 0 8px 22px #24180f22;
+}
+.drop a,
+.links > * {
+  display: block;
+  padding: 10px 0;
+}
+nav a:hover,
+nav button:hover,
+.tools > *:hover,
+footer a:hover,
+.links > *:hover {
+  color: var(--gold);
+}
+.tools {
+  gap: 24px;
+}
+.tools > * {
+  position: relative;
+}
+.tools b {
+  position: absolute;
+  top: -6px;
+  right: -9px;
+  background: #936425;
+  border-radius: 50%;
+  color: white;
+  font: 500 10px/17px "DM Sans";
+  width: 17px;
+  text-align: center;
+}
+.mobile {
+  display: none;
+}
+.hero {
+  height: clamp(510px, 44.45vw, 880px);
+  background-size: cover;
+  background-position: 64% top;
+  position: relative;
+  color: #fff9ec;
+  display: flex;
+  align-items: center;
+  background-color: #26180e;
+}
+.copy {
+  margin: 0 0 1% 8%;
+  animation: fade 0.55s ease-out;
+}
+@keyframes fade {
+  from {
+    opacity: 0.3;
+    transform: translateY(6px);
+  }
+}
+.eyebrow {
+  color: #f3d398;
+  letter-spacing: 3.4px;
+  gap: 16px;
+}
+i {
+  display: inline-block;
+  width: 53px;
+  height: 1px;
+  background: currentColor;
+  position: relative;
+}
+i:after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  position: absolute;
+  right: 0;
+  top: -2.5px;
+  transform: rotate(45deg);
+}
+h1,
+h2,
+h3 {
+  font: 500 44px/1.06 var(--serif);
+  margin: 0;
+  letter-spacing: -0.035em;
+}
+h1 {
+  font-size: clamp(66px, 6.25vw, 126px);
+  line-height: 1;
+  margin: 26px 0 40px;
+  letter-spacing: -0.045em;
+}
+em {
+  color: #f3d59f;
+}
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  color: white;
+  background: #462817;
+  padding: 17px 29px;
+  gap: 24px;
+  font-size: 11px;
+  letter-spacing: 1.9px;
+  transition: 0.25s;
+}
+.btn svg {
+  width: 21px;
+  height: 20px;
+}
+.light {
+  color: var(--ink);
+  background: #fbf2df;
+}
+.btn:hover {
+  background: #a47638;
+  color: white;
+}
+.controls {
+  position: absolute;
+  bottom: 6%;
+  left: 8%;
+  right: 5%;
+}
+.pages {
+  font-size: 12px;
+  letter-spacing: 2px;
+  gap: 15px;
+}
+.pages div {
+  display: flex;
+}
+.pages button {
+  width: 40px;
+  height: 36px;
+  position: relative;
+}
+.pages button:before {
+  content: "";
+  height: 1px;
+  display: block;
+  background: #fff6;
+}
+.pages .active:before {
+  background: #fbe2af;
+  height: 2px;
+}
+.arrows {
+  gap: 12px;
+}
+.arrows button {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  border: 1px solid #fff9;
+  background: #20100721;
+}
+.arrows button:hover {
+  background: #fff3;
+}
+.block {
+  padding: clamp(42px, 4vw, 86px) 5%;
+}
+.title {
+  justify-content: center;
+  margin-bottom: 36px;
+  font-size: clamp(40px, 3.65vw, 76px);
+  text-align: center;
+}
+.title i {
+  color: #b69056;
+  width: 62px;
+  background: linear-gradient(90deg, transparent, currentColor);
+}
+.title i:last-child {
+  transform: rotate(180deg);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 36px 1.6vw;
+  text-align: left;
+}
+.edits a,
+.product,
+.frame {
+  position: relative;
+  overflow: hidden;
+}
+.grid img {
+  aspect-ratio: 0.76;
+  object-position: 50% top;
+  transition: transform 0.65s;
+}
+.edits img {
+  aspect-ratio: 0.84;
+}
+.grid a:hover img {
+  transform: scale(1.045);
+}
+.edits h3 {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  color: white;
+  padding: 24% 7% 8%;
+  background: linear-gradient(transparent, #1a0c04bb);
+  font-size: clamp(26px, 2.6vw, 48px);
+}
+h3 {
+  font-size: 26px;
+}
+.product h3 {
+  margin: 14px 0 7px;
+  font-weight: 600;
+}
+.product span,
+p {
+  color: #735f50;
+}
+.heart {
+  background: var(--paper);
+  border-radius: 50%;
+  height: 38px;
+  width: 38px;
+  color: #693021;
+}
+.product .heart {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+}
+.heart svg,
+.line svg {
+  width: 19px;
+}
+.block + .block {
+  padding-top: 18px;
+}
+.center {
+  text-align: center;
+}
+.center > .btn {
+  margin-top: 35px;
+}
+footer {
+  border-top: var(--rule);
+  height: auto;
+  padding-block: 46px;
+  flex-wrap: wrap;
+}
+main {
+  min-height: 72vh;
+}
+.narrow {
+  max-width: 650px;
+  margin: auto;
+  padding: 65px 5%;
+}
+article,
+.line {
+  border-block: var(--rule);
+  margin: 22px 0;
+  padding: 22px 0;
+}
+.line {
+  border-top: 0;
+  margin: 0 0 18px;
+  padding: 0 0 18px;
+}
+.line > .photo-placeholder {
+  flex: 0 0 82px;
+  min-height: 107px;
+}
+.line > img {
+  width: 82px;
+  height: 107px;
+}
+.line .row {
+  gap: 15px;
+}
+.bar {
+  margin-bottom: 30px;
+}
+select {
+  border-bottom: var(--rule);
+  padding: 8px;
+}
+.detail,
+.story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7%;
+  align-items: center;
+  max-width: 1240px;
+  margin: auto;
+  padding: 56px 5% 90px;
+}
+.detail > img,
+.story img {
+  max-height: 78vh;
+  object-position: 75% top;
+}
+.story img {
+  aspect-ratio: 0.85;
+}
+h2:not(.title) {
+  margin: 24px 0;
+}
+.detail .btn {
+  flex: 1;
+}
+.detail p {
+  font-size: 14px;
+}
+input:not([type="checkbox"]) {
+  width: 100%;
+  min-width: 0;
+  cursor: text;
+  padding: 14px;
+  border: var(--rule);
+  margin-bottom: 14px;
+}
+label {
+  display: block;
+  margin: 15px 0;
+}
+input {
+  accent-color: var(--gold);
+}
+form h3 {
+  margin-top: 12px;
+}
+form .btn,
+.panel .btn {
+  width: 100%;
+  margin-top: 20px;
+}
+dialog {
+  width: min(450px, 100%);
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0 0 0 auto;
+  border: 0;
+  color: inherit;
+  background: var(--paper);
+  padding: 0;
+}
+.panel {
+  padding: 0 30px 40px;
+  min-height: 100%;
+}
+.panel h2 {
+  font-size: 37px;
+}
+dialog::backdrop {
+  background: #1e110977;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+@media (max-width: 1020px) {
+  nav,
+  .desktop {
+    display: none;
+  }
+  .mobile {
+    display: block;
+  }
+  header {
+    height: 76px;
+  }
+  .tools {
+    gap: 16px;
+  }
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 3vw;
+  }
+  .hero {
+    background-position: 58% top;
+  }
+  h1 {
+    font-size: 6.7vw;
+  }
+  .detail {
+    gap: 4%;
+  }
+}
+@media (max-width: 700px) {
+  body {
+    font-size: 14px;
+  }
+  .brand {
+    font-size: 20px;
+    gap: 5px;
+  }
+  .brand img {
+    width: 33px;
+  }
+  .brand small {
+    font-size: 7px;
+    letter-spacing: 2.3px;
+    margin-top: 4px;
+  }
+  header {
+    height: 66px;
+  }
+  .tools {
+    gap: 12px;
+  }
+  header svg {
+    width: 21px;
+  }
+  .hero {
+    height: clamp(570px, 145vw, 710px);
+    background-position: 74% top;
+    align-items: flex-end;
+    isolation: isolate;
+  }
+  .hero:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 30%, #190b0470 48%, #160903dc 100%);
+    z-index: -1;
+  }
+  .copy {
+    margin: 0 5% 91px;
+  }
+  h1 {
+    font-size: clamp(37px, 11.3vw, 61px);
+    margin: 16px 0 24px;
+  }
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 2.5px;
+  }
+  .btn {
+    font-size: 10px;
+    padding: 14px 19px;
+    gap: 15px;
+  }
+  .controls {
+    bottom: 4%;
+    left: 5%;
+  }
+  .arrows button {
+    width: 37px;
+    height: 37px;
+  }
+  .arrows svg {
+    width: 19px;
+  }
+  .pages button {
+    width: 27px;
+  }
+  .block {
+    padding-block: 34px;
+  }
+  .title {
+    font-size: clamp(29px, 8vw, 40px);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .title i {
+    width: 25px;
+    flex-shrink: 0;
+  }
+  .grid {
+    row-gap: 18px;
+  }
+  .edits img {
+    aspect-ratio: 0.71;
+  }
+  .edits h3 {
+    font-size: 24px;
+  }
+  .edits svg {
+    width: 18px;
+  }
+  .product h3 {
+    font-size: 20px;
+  }
+  .product .row {
+    font-size: 12px;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .product .heart {
+    top: 7px;
+    right: 7px;
+    height: 30px;
+    width: 30px;
+  }
+  .detail,
+  .story {
+    grid-template-columns: 100%;
+    gap: 24px;
+    padding-block: 24px 55px;
+  }
+  .detail > img {
+    height: 53vh;
+    object-fit: contain;
+    background: #f4eee5;
+  }
+  h2 {
+    font-size: 36px;
+  }
+  footer {
+    font-size: 12px;
+    gap: 16px;
+  }
+  footer .brand {
+    width: 100%;
+  }
+  .panel {
+    padding-inline: 5%;
+  }
+}
+/* Account and store administration */
+.account-page,
+.admin-page {
+  min-height: 75vh;
+}
+.account-page a,
+.admin-page a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.account-page h1,
+.admin-page h1 {
+  font: 600 clamp(42px, 6vw, 68px)/1 "Cormorant Garamond", Georgia, serif;
+  margin: 24px 0;
+}
+.account-page h2,
+.admin-page h2 {
+  margin: 24px 0 12px;
+}
+.account-page label,
+.admin-page label {
+  display: grid;
+  gap: 4px;
+}
+.account-page details,
+.admin-page details {
+  margin-block: 14px;
+}
+.account-page form,
+.admin-page form {
+  margin-block: 12px;
+}
+.account-page summary,
+.admin-page summary {
+  cursor: pointer;
+}
+.account-page .light,
+.admin-page .light {
+  color: inherit;
+  border: 1px solid currentColor;
+}
+.admin-page {
+  width: min(1050px, calc(100% - 36px));
+  margin: 28px auto 72px;
+}
+.admin-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: 12px;
+  margin-block: 24px;
+}
+.admin-metrics > div,
+.management-card {
+  display: grid;
+  gap: 6px;
+  padding: 16px;
+  border: 1px solid #927c544a;
+  margin-bottom: 12px;
+}
+.admin-metrics strong {
+  font-size: 1.6rem;
+}
+.admin-tabs {
+  display: flex;
+  gap: 24px;
+  padding-block: 10px;
+  border-block: 1px solid #927c544a;
+}
+.admin-tabs a[aria-current="page"] {
+  font-weight: 700;
+}
+.management-card h3,
+.management-card p {
+  margin: 0;
+}
+.management-card .row {
+  flex-wrap: wrap;
+}
+.management-card ul {
+  padding-inline-start: 22px;
+  margin-block: 6px;
+}
+.product-form {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.product-form .span-two {
+  grid-column: 1 / -1;
+}
+.product-form .checkbox-label {
+  display: flex;
+  align-items: center;
+}
+.product-form input[type="checkbox"] {
+  width: auto;
+}
+.product-form textarea {
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  padding: 12px;
+  border: 1px solid #927c5480;
+  width: 100%;
+}
+.admin-pagination {
+  margin-block: 24px;
+}
+@media (max-width: 520px) {
+  .product-form { grid-template-columns: 1fr; }
+}
+.photo-placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 160px;
+  height: 100%;
+  background: #eee1cf;
+}
+.photo-placeholder img {
+  width: 45px;
+  height: auto;
+  opacity: .55;
+}
+.edits a.collection-placeholder {
+  min-height: 125px;
+  aspect-ratio: auto;
+  background: #4a261c;
+}
+button:disabled {
+  opacity: .6;
+  cursor: default;
+}

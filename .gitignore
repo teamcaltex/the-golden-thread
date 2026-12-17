@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+coverage/
+test-results/
+playwright-report/
+.vercel/
+.DS_Store
+.env*
+!.env.example
+*.log
+*.pem
+*.key
+*.p12
+*.pfx
