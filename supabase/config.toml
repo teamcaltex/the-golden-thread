@@ -1,4 +1,4 @@
-project_id = "the-golden-thread"
+project_id = "izya"
 
 [api]
 port = 57421
@@ -28,9 +28,9 @@ minimum_password_length = 12
 enable_confirmations = true
 
 [auth.email.template.confirmation]
-subject = "Confirm your Golden Thread account"
+subject = "Confirm your Izya account"
 content_path = "./supabase/templates/confirmation.html"
 
 [auth.email.template.recovery]
-subject = "Reset your Golden Thread password"
+subject = "Reset your Izya password"
 content_path = "./supabase/templates/recovery.html"

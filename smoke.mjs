@@ -1,7 +1,10 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 
-const base = process.env.GOLDEN_THREAD_TEST_URL ?? "http://localhost:3086";
+const base =
+  process.env.IZYA_TEST_URL ??
+  process.env.GOLDEN_THREAD_TEST_URL ??
+  "http://localhost:3086";
 const browser = await chromium.launch({ channel: "chrome" });
 
 try {
@@ -9,9 +12,41 @@ try {
     const page = await browser.newPage({ viewport: { width, height: 900 } });
     const failures = [];
     page.on("pageerror", (error) => failures.push(error.message));
+    const preferences = {
+      cart: { "saved-product": 2 },
+      saved: ["saved-product"],
+    };
+    await page.addInitScript((value) => {
+      if (!localStorage.getItem("izya-preferences")) {
+        localStorage.setItem(
+          "golden-thread-preferences",
+          JSON.stringify(value),
+        );
+      }
+    }, preferences);
 
     await page.goto(base);
     await page.getByRole("heading", { name: /woven in tradition/i }).waitFor();
+    assert.equal(await page.title(), "Izya • By Caltex");
+    for (const landmark of ["banner", "contentinfo"]) {
+      await page
+        .getByRole(landmark)
+        .getByRole("link", { name: "Izya BY CALTEX" })
+        .waitFor();
+    }
+    await page.waitForFunction(() => localStorage.getItem("izya-preferences"));
+    assert.deepEqual(
+      await page.evaluate(() =>
+        JSON.parse(localStorage.getItem("izya-preferences")),
+      ),
+      preferences,
+    );
+    assert.equal(
+      await page.evaluate(() =>
+        localStorage.getItem("golden-thread-preferences"),
+      ),
+      null,
+    );
     await page.getByRole("button", { name: "Next campaign" }).click();
     await page.getByText("The Wedding Edit", { exact: true }).waitFor();
     await page.getByRole("button", { name: "Shopping bag" }).click();

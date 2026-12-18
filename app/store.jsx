@@ -17,13 +17,14 @@ import {
 import { collections as edits, fabrics, price } from "../lib/store";
 import { campaigns } from "./data";
 
-const preferencesKey = "golden-thread-preferences";
+const preferencesKey = "izya-preferences";
+const legacyPreferencesKey = "golden-thread-preferences";
 const initial = { cart: {}, saved: [] };
 const logo = (
   <a href="/" className="brand">
     <img src="/icon.svg" alt="" />{" "}
     <span>
-      The Golden Thread<small>BY CALTEX</small>
+      Izya<small>BY CALTEX</small>
     </span>
   </a>
 );
@@ -134,7 +135,10 @@ export default function Store({ products, catalogUnavailable }) {
     try {
       // Remove account and order details stored by the old preview.
       localStorage.removeItem("thread-v1");
-      const preferences = JSON.parse(localStorage.getItem(preferencesKey));
+      const preferences = JSON.parse(
+        localStorage.getItem(preferencesKey) ??
+          localStorage.getItem(legacyPreferencesKey),
+      );
       if (preferences) {
         set({
           cart: Object.fromEntries(
@@ -173,6 +177,7 @@ export default function Store({ products, catalogUnavailable }) {
     if (ready) {
       try {
         localStorage.setItem(preferencesKey, JSON.stringify(data));
+        localStorage.removeItem(legacyPreferencesKey);
       } catch {}
     }
   }, [data, ready]);
@@ -367,7 +372,7 @@ export default function Store({ products, catalogUnavailable }) {
               <small>BY CALTEX</small>
               <h2>Our Story</h2>
               <p>
-                The Golden Thread began with a familiar ritual. A mother opens
+                Izya began with a familiar ritual. A mother opens
                 her wardrobe, lifts a saree from its folds and tells you where
                 she wore it.
               </p>

@@ -9,7 +9,7 @@ import {
   updateProfile,
 } from "./actions";
 
-export const metadata = { title: "Your account | The Golden Thread" };
+export const metadata = { title: "Your account | Izya" };
 
 const notices = {
   signin:
@@ -57,7 +57,7 @@ export default async function Account({ searchParams }) {
 
   return (
     <main className="narrow account-page">
-      <a href="/">← The Golden Thread</a>
+      <a href="/">← Izya</a>
       <h1>Your account</h1>
       {Object.hasOwn(notices, notice) && <p role="status">{notices[notice]}</p>}
       {!client ? (

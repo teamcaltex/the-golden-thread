@@ -1,4 +1,4 @@
-# The Golden Thread by Caltex
+# Izya by Caltex
 
 The Next.js storefront reads published products from Supabase. Customers can sign in, update their profile and view their orders. Store administrators can publish and archive products, adjust stock, view confirmed customer accounts and advance order status at `/admin`.
 
@@ -14,7 +14,7 @@ For a fully local database, run `supabase start` and take the local API URL and 
 
 ## Hosted Supabase
 
-Phase 1 uses [The Golden Thread](https://supabase.com/dashboard/project/qzfkhujkwtrwdeieeswk) in the Caltex organization. After verifying the project in the dashboard, apply subsequent migrations with `supabase db push --remote=qzfkhujkwtrwdeieeswk` using Supabase CLI v3. The app uses the publishable key. Keep any management token, database password and secret API key outside app environment variables.
+Phase 1 uses [Izya](https://supabase.com/dashboard/project/qzfkhujkwtrwdeieeswk) in the Caltex organization. After verifying the project in the dashboard, apply subsequent migrations with `supabase db push --remote=qzfkhujkwtrwdeieeswk` using Supabase CLI v3. The app uses the publishable key. Keep any management token, database password and secret API key outside app environment variables.
 
 The hosted Free project uses Supabase’s default confirmation and password-reset emails. The account callback handles those links with PKCE. Use the same browser to open a default link. Configure [custom SMTP](https://supabase.com/dashboard/project/qzfkhujkwtrwdeieeswk/auth/smtp) before sending Auth email to the public. After configuring the sender, you can apply the branded templates in `supabase/templates`. Set both `SITE_URL` and the Supabase Auth Site URL to the final storefront origin at deployment and allow the corresponding `/account/confirm` redirect.
 
@@ -36,6 +36,6 @@ Archived products disappear from the storefront. Historical order lines keep the
 
 ## Checks
 
-Run `npm run build`, start the production server with `npm start -- -p 3086`, and run `npm test` in another terminal with Google Chrome installed. The smoke test checks desktop and mobile storefront navigation, the unavailable checkout and the anonymous admin gate. Set `GOLDEN_THREAD_TEST_URL` to use a different local port.
+Run `npm run build`, start the production server with `npm start -- -p 3086`, and run `npm test` in another terminal with Google Chrome installed. The smoke test checks desktop and mobile storefront navigation, the unavailable checkout and the anonymous admin gate. Set `IZYA_TEST_URL` to use a different local port.
 
 Run `supabase db query --file checks/store-access.sql` with the local stack running and the migrations applied. The SQL checks test role restrictions, inventories, order status and history inside a transaction that rolls back all temporary records.

@@ -3,7 +3,7 @@ import { storeSession } from "../../../lib/supabase";
 import { updatePassword } from "../actions";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Update password | The Golden Thread" };
+export const metadata = { title: "Update password | Izya" };
 
 export default async function ResetPassword({ searchParams }) {
   const { user } = await storeSession();

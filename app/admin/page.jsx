@@ -19,7 +19,7 @@ import {
 import { adminSession } from "./auth";
 
 export const metadata = {
-  title: "Store admin | The Golden Thread",
+  title: "Store admin | Izya",
   robots: { index: false, follow: false },
 };
 
@@ -241,7 +241,7 @@ export default async function Admin({ searchParams }) {
   if (!authorized) {
     return (
       <main className="narrow account-page">
-        <a href="/">← The Golden Thread</a>
+        <a href="/">← Izya</a>
         <h1>Store admin</h1>
         {notice && <p role="status">{notice}</p>}
         {!client ? (

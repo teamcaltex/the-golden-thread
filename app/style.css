@@ -76,14 +76,14 @@ footer {
   border-bottom: var(--rule);
 }
 .brand {
-  gap: 10px;
-  font: 600 27px/1 var(--serif);
-  letter-spacing: -1px;
+  gap: 11px;
+  font: 600 37px/0.85 var(--serif);
+  letter-spacing: -0.045em;
   white-space: nowrap;
   text-align: center;
 }
 .brand img {
-  width: 49px;
+  width: 44px;
 }
 small,
 .eyebrow,
@@ -96,7 +96,7 @@ small,
   display: block;
   color: var(--gold);
   font-size: 9px;
-  letter-spacing: 3.6px;
+  letter-spacing: 2.2px;
   margin-top: 6px;
 }
 nav {
@@ -508,15 +508,15 @@ body:has(dialog[open]) {
     font-size: 14px;
   }
   .brand {
-    font-size: 20px;
-    gap: 5px;
+    font-size: 30px;
+    gap: 7px;
   }
   .brand img {
     width: 33px;
   }
   .brand small {
     font-size: 7px;
-    letter-spacing: 2.3px;
+    letter-spacing: 1.7px;
     margin-top: 4px;
   }
   header {

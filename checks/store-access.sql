@@ -1,4 +1,4 @@
--- Run against a Golden Thread database after applying the migration.
+-- Run against a Izya database after applying the migration.
 -- Every fixture and change is rolled back.
 begin;
 
